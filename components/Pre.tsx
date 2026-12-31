@@ -17,7 +17,7 @@ export default function Pre(props: React.ComponentProps<'pre'>) {
   return (
     <div className="code-block has-copy">
       {/* 긴 코드를 키보드로 옆으로 밀 수 있게 초점을 받는다 */}
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      {}
       <pre {...props} ref={pre} tabIndex={0} aria-label="코드" />
       <button
         className="icon-btn icon-btn-sm code-copy"

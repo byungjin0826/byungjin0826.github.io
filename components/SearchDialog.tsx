@@ -122,7 +122,7 @@ export default function SearchDialog() {
         <ul className="palette-list" id="search-list" role="listbox" aria-label="찾은 글">
           {found.map((d, i) => (
             // 키보드는 입력 칸에서 위아래 화살표와 Enter 로 다룬다
-            // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+
             <li
               className="palette-row"
               id={`search-${i}`}
