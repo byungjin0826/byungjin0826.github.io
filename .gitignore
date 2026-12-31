@@ -53,6 +53,7 @@ lib/generated/
 /public/search.json
 /public/feed.xml
 /public/tags/
+/public/static/thumbs/
 app/tag-data.json
 
 # TypeScript incremental build cache

@@ -1,144 +1,16 @@
-/**
- * CSS Styles for code highlighting.
- * Feel free to customize token styles 
- * by copying from a prismjs compatible theme:
- * https://github.com/PrismJS/prism-themes
- */
+/* 코드 색 — 공통 토큰의 상태 색만 쓴다. 밝은 화면과 어두운 화면에서 저절로 바뀐다 */
+.remark-code-title { padding: var(--space-2) var(--space-4); border: var(--border-width-default) solid var(--color-border-default); border-bottom: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--color-bg-subtle); color: var(--color-text-muted); font-family: var(--font-family-mono); font-size: var(--font-text-caption); }
+.post-body .remark-code-title + .code-block pre { border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-highlight { float: left; min-width: 100%; }
+.code-line { display: block; }
+.code-line.inserted { background: var(--color-diff-add); }
+.code-line.deleted { background: var(--color-diff-del); }
+.highlight-line { background: var(--color-accent-subtle); }
+.line-number::before { content: attr(line); display: inline-block; width: var(--space-5); margin-right: var(--space-3); color: var(--color-text-muted); text-align: right; }
 
-/* Code title styles */
-.remark-code-title {
-  @apply rounded-t bg-gray-700 px-5 py-3 font-mono text-sm font-bold text-gray-200 dark:bg-gray-800;
-}
-
-.remark-code-title + div > pre {
-  @apply mt-0 rounded-t-none;
-}
-
-/* Code block styles */
-.code-highlight {
-  @apply float-left min-w-full;
-}
-
-.code-line {
-  @apply -mx-4 block border-l-4 border-transparent pl-4 pr-4;
-}
-
-.code-line.inserted {
-  @apply bg-green-500 bg-opacity-20;
-}
-
-.code-line.deleted {
-  @apply bg-red-500 bg-opacity-20;
-}
-
-.highlight-line {
-  @apply -mx-4 border-l-4 border-primary-500 bg-gray-700 bg-opacity-50;
-}
-
-.line-number::before {
-  @apply -ml-2 mr-4 inline-block w-4 text-right text-gray-400;
-  content: attr(line);
-}
-
-/* Token styles */
-/**
- * MIT License
- * Copyright (c) 2018 Sarah Drasner
- * Sarah Drasner's[@sdras] Night Owl
- * Ported by Sara vieria [@SaraVieira]
- * Added by Souvik Mandal [@SimpleIndian]
- */
-.token.comment,
-.token.prolog,
-.token.cdata {
-  color: rgb(99, 119, 119);
-  font-style: italic;
-}
-
-.token.punctuation {
-  color: rgb(199, 146, 234);
-}
-
-.namespace {
-  color: rgb(178, 204, 214);
-}
-
-.token.deleted {
-  color: rgba(239, 83, 80, 0.56);
-  font-style: italic;
-}
-
-.token.symbol,
-.token.property {
-  color: rgb(128, 203, 196);
-}
-
-.token.tag,
-.token.operator,
-.token.keyword {
-  color: rgb(127, 219, 202);
-}
-
-.token.boolean {
-  color: rgb(255, 88, 116);
-}
-
-.token.number {
-  color: rgb(247, 140, 108);
-}
-
-.token.constant,
-.token.function,
-.token.builtin,
-.token.char {
-  color: rgb(130, 170, 255);
-}
-
-.token.selector,
-.token.doctype {
-  color: rgb(199, 146, 234);
-  font-style: italic;
-}
-
-.token.attr-name,
-.token.inserted {
-  color: rgb(173, 219, 103);
-  font-style: italic;
-}
-
-.token.string,
-.token.url,
-.token.entity,
-.language-css .token.string,
-.style .token.string {
-  color: rgb(173, 219, 103);
-}
-
-.token.class-name,
-.token.atrule,
-.token.attr-value {
-  color: rgb(255, 203, 139);
-}
-
-.token.regex,
-.token.important,
-.token.variable {
-  color: rgb(214, 222, 235);
-}
-
-.token.important,
-.token.bold {
-  font-weight: bold;
-}
-
-.token.italic {
-  font-style: italic;
-}
-
-.token.table {
-  display: inline;
-}
-
-.token.table {
-  display: inline;
-}
+.token:is(.comment, .prolog, .cdata, .punctuation) { color: var(--color-text-muted); }
+.token:is(.keyword, .operator, .selector, .atrule) { color: var(--color-accent-subtle-fg); }
+.token:is(.string, .url, .attr-value, .regex, .inserted) { color: var(--color-success-default); }
+.token:is(.number, .boolean, .constant, .symbol) { color: var(--color-warning-default); }
+.token.deleted { color: var(--color-danger-default); }
+.token:is(.important, .bold) { font-weight: var(--font-weight-semibold); }

@@ -1,0 +1,24 @@
+{
+  "out": "css/ui-system",
+  "include": [
+    "app/**/*.tsx",
+    "components/**/*.tsx",
+    "layouts/**/*.tsx",
+    "css/*.css"
+  ],
+  "overrides": "css/ui-system.overrides.css",
+  "icons": "react",
+  "appIcon": false,
+  "screens": {
+    "base": "http://127.0.0.1:3000",
+    "paths": [
+      "/",
+      "/blog",
+      "/tags",
+      "/tags/cs182",
+      "/about",
+      "/blog/hokkaido",
+      "/blog/cs182/from-rnn-to-gpt"
+    ]
+  }
+}

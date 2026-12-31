@@ -1,24 +1,15 @@
 import Link from '@/components/Link'
-import { Button } from '@/components/journal/ui'
+import { Icon } from '@/css/ui-system/icons'
 
 export default function NotFound() {
   return (
-    <div className="ds-container flex flex-col items-start justify-start py-16 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6">
-      <div className="space-x-2 pb-8 pt-6 md:space-y-5">
-        <h1 className="font-display text-6xl font-extrabold leading-9 tracking-tight text-ink md:border-r-2 md:border-rule md:px-6 md:text-8xl md:leading-14">
-          404
-        </h1>
-      </div>
-      <div className="max-w-md">
-        <p className="mb-4 text-xl font-bold leading-normal text-ink md:text-2xl">
-          페이지를 찾을 수 없습니다.
-        </p>
-        <p className="mb-8 text-ink-muted">
-          하지만 걱정 마세요 — 홈에서 다른 글들을 둘러볼 수 있습니다.
-        </p>
-        <Button href="/" variant="primary">
-          홈으로 돌아가기
-        </Button>
+    <div className="app-main region">
+      <div className="empty">
+        <Icon name="file-text" className="empty-icon" />
+        <h1 className="empty-text">찾는 화면이 없어요. 주소가 바뀌었거나 글이 지워졌어요</h1>
+        <Link className="btn btn-primary" href="/">
+          홈으로 가기
+        </Link>
       </div>
     </div>
   )

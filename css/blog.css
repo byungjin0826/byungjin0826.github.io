@@ -1,0 +1,102 @@
+/* 블로그의 배치. 색, 글자, 간격은 공통 토큰(css/ui-system)을 쓴다 */
+body { margin: 0; font-size: var(--font-text-body); line-height: var(--font-leading-body); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.blog-page { display: flex; flex-direction: column; min-height: 100dvh; }
+.blog-page > main { flex: 1; }
+.blog-page .app-main { padding-block: var(--space-6) var(--space-8); }
+.blog-bar { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-bg-default); border-bottom: var(--border-width-default) solid var(--color-border-default); }
+.blog-bar .topbar { position: static; max-width: 1120px; margin-inline: auto; border-bottom: 0; }
+.blog-tools { display: flex; }
+.blog-main { max-width: 1120px; }
+
+/* 홈 */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.home-posts, .home-side, .post-browser { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.pick-title { margin: 0; font-size: var(--font-text-h1); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); }
+.pick-text { margin: 0; color: var(--color-text-muted); }
+.pick-more { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-text-link); font-size: var(--font-text-label); font-weight: var(--font-weight-semibold); }
+.pick-more .i { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--font-text-caption); font-variant-numeric: tabular-nums; }
+.post-filter { scroll-margin-top: calc(var(--size-layout-topbar-lg) + var(--space-4)); display: grid; gap: var(--space-3); }
+.post-row { padding-block: var(--space-4); gap: var(--space-4); }
+.post-row .list-text { gap: var(--space-1); }
+.post-row .list-title { font-weight: var(--font-weight-semibold); line-height: var(--font-leading-heading); }
+.post-row .list-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: var(--font-leading-body); }
+.post-thumb { flex: none; width: 88px; height: 88px; border-radius: var(--radius-md); object-fit: cover; background: var(--color-neutral-0); }
+.foot-links .link { display: inline-flex; align-items: center; min-height: var(--size-target-min); font-size: var(--font-text-label); }
+
+.page-count { color: var(--color-text-muted); font-size: var(--font-text-label); }
+
+/* 소개 */
+.about-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.about-rows { display: grid; gap: var(--space-4); margin: 0; }
+.about-rows > div { display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr); gap: var(--space-3); }
+.about-rows dt { font-weight: var(--font-weight-semibold); }
+.about-rows dd { margin: 0; color: var(--color-text-muted); }
+
+/* 글 */
+.post-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+.post { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); width: 100%; max-width: var(--size-measure-text); margin-inline: auto; }
+.post-head { display: grid; gap: var(--space-3); }
+.post-back { justify-self: start; margin-left: calc(var(--space-3) * -1); }
+.post-title { margin: 0; font-size: var(--font-text-h1); font-weight: var(--font-weight-bold); line-height: var(--font-leading-heading); text-wrap: balance; }
+.post-summary { margin: 0; color: var(--color-text-muted); }
+/* 태그가 많은 글도 폰에서는 한 줄로 두고 옆으로 민다. 안쪽 여백은 초점 테두리가 잘리지 않게 한다 */
+.post-tags { margin: 0 calc(var(--space-1) * -1); padding: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+.post-tags .chip-list { flex-wrap: nowrap; }
+.post-body { font-size: var(--font-text-body); }
+.post-body :is(h1, h2) { margin-top: var(--space-7); font-size: var(--font-text-h2); }
+.post-body :is(h3, h4) { margin-top: var(--space-6); font-size: var(--font-text-h3); }
+.post-body :is(h1, h2, h3, h4) { scroll-margin-top: var(--space-8); }
+.post-body img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.post-body .code-block { margin-bottom: var(--space-4); }
+.post-body .katex-display { overflow: auto hidden; }
+.post-body .footnotes { margin-top: var(--space-7); border-top: var(--border-width-default) solid var(--color-border-default); font-size: var(--font-text-label); }
+/* 바탕색 위에서 코드가 구분되도록 카드와 같은 면을 쓴다 */
+.post-body .code-block pre { border: var(--border-width-default) solid var(--color-border-default); background: var(--color-bg-default); }
+.post-body .code-copy { background: var(--color-bg-default); }
+.post-body :not(pre) > code { background: var(--color-bg-default); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.toc { display: grid; margin: 0; padding: 0; list-style: none; }
+.toc a { display: flex; align-items: center; min-height: var(--size-control-sm); padding: var(--space-1) var(--space-3); box-sizing: border-box; border-left: var(--border-width-strong) solid var(--color-border-default); color: var(--color-text-muted); font-size: var(--font-text-label); line-height: var(--font-leading-heading); text-decoration: none; }
+.toc a:hover { color: var(--color-text-default); }
+.toc a:focus-visible { outline: var(--size-focus-width) solid var(--color-focus-ring); }
+.toc a[aria-current="true"] { border-left-color: var(--color-accent-default); color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+.toc .is-sub a { padding-left: var(--space-5); }
+.toc-side { display: none; }
+.toc-fold { border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--radius-card); background: var(--color-bg-default); padding: var(--space-1) var(--space-4); }
+.fold > summary { justify-content: space-between; list-style: none; font-weight: var(--font-weight-semibold); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .i { width: var(--size-icon-md); height: var(--size-icon-md); }
+.fold[open] > summary .i { transform: rotate(180deg); }
+.toc-fold .toc { padding-bottom: var(--space-3); }
+.toc-fold .toc a { min-height: var(--size-target-min); }
+.post-next { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+
+.blog-foot { border-top: var(--border-width-default) solid var(--color-border-default); }
+.blog-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); max-width: 1120px; margin-inline: auto; padding: var(--space-4) var(--size-layout-margin); box-sizing: border-box; color: var(--color-text-muted); font-size: var(--font-text-caption); }
+.foot-links { display: flex; gap: var(--space-4); }
+
+/* size.breakpoint.md */
+@media (min-width: 640px) {
+  .blog-main, .blog-foot-in, .blog-bar .topbar { padding-inline: var(--size-layout-margin-md); }
+  .pick-title, .post-title { font-size: var(--font-text-display); }
+  .post-thumb { width: 120px; height: 88px; }
+  .post-filter { grid-template-columns: minmax(0, 1fr) 240px; align-items: center; }
+  .post-tags { overflow-x: visible; }
+  .post-tags .chip-list { flex-wrap: wrap; }
+  .post-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* size.breakpoint.lg */
+@media (min-width: 1024px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr) 288px; }
+  .home-side { position: sticky; top: calc(var(--size-layout-topbar-lg) + var(--space-5)); }
+  .post-grid { grid-template-columns: minmax(0, 1fr) 256px; }
+  .toc-side { display: grid; gap: var(--space-3); align-self: start; position: sticky; top: calc(var(--size-layout-topbar-lg) + var(--space-6)); }
+  .toc-fold { display: none; }
+}
+
+/* 맨 위로 — 넓은 화면에서 글을 내려 읽을 때만 보인다 */
+.scroll-top { display: none; }
+@media (min-width: 1024px) {
+  .scroll-top { display: block; position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: var(--z-sticky); border: var(--border-width-default) solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-bg-default); }
+}

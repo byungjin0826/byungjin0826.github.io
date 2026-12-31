@@ -2,28 +2,24 @@
 
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
-import { Sun, Moon } from '@/components/journal/icons'
+import { Icon } from '@/css/ui-system/icons'
 
-const ThemeSwitch = () => {
+export default function ThemeSwitch() {
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme, resolvedTheme } = useTheme()
+  const { setTheme, resolvedTheme } = useTheme()
 
-  // When mounted on client, now we can show the UI
+  // 서버는 보는 사람의 테마를 모르므로, 화면이 붙은 뒤에 맞춘다
   useEffect(() => setMounted(true), [])
-
-  const isDark = mounted && (theme === 'dark' || resolvedTheme === 'dark')
+  const dark = mounted && resolvedTheme === 'dark'
 
   return (
     <button
-      aria-label="테마 전환"
-      title="테마 전환"
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-md border-[1.5px] border-line text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+      className="icon-btn"
+      type="button"
+      aria-label={dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기'}
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
     >
-      {/* mounted 전에는 아이콘을 숨겨 하이드레이션 불일치 방지 */}
-      {mounted ? isDark ? <Sun /> : <Moon /> : <span className="h-[18px] w-[18px]" />}
+      <Icon name={dark ? 'sun' : 'moon'} />
     </button>
   )
 }
-
-export default ThemeSwitch

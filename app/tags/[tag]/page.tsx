@@ -5,6 +5,10 @@ import ListLayout from '@/layouts/ListLayoutWithTags'
 import tagData from 'app/tag-data.json'
 import { genPageMetadata } from 'app/seo'
 import { Metadata } from 'next'
+import Link from '@/components/Link'
+import { Icon } from '@/css/ui-system/icons'
+
+const CATEGORY_NAMES: Record<string, string> = { tech: '기술', daily: '일상' }
 
 export async function generateMetadata({
   params,
@@ -37,10 +41,21 @@ export const generateStaticParams = async () => {
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
   const { tag: rawTag } = await params
   const tag = decodeURI(rawTag)
-  // Capitalize first letter and convert space to dash
-  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
-  const filteredPosts = allCoreContent(
-    sortPosts(allBlogs.filter((post) => post.tags && post.tags.map((t) => slug(t)).includes(tag)))
+  const posts = allCoreContent(
+    sortPosts(allBlogs.filter((post) => post.tags?.some((t) => slug(t) === tag)))
   )
-  return <ListLayout posts={filteredPosts} title={title} />
+  // 주소에는 slug 를 쓰고, 화면에는 글에 적은 이름을 보인다
+  const name = posts[0]?.tags.find((t) => slug(t) === tag) ?? tag
+  return (
+    <ListLayout
+      posts={posts}
+      title={CATEGORY_NAMES[tag] ?? name}
+      back={
+        <Link className="btn btn-text btn-sm is-neutral post-back" href="/tags">
+          <Icon name="arrow-left" />
+          모든 태그
+        </Link>
+      }
+    />
+  )
 }

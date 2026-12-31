@@ -3,6 +3,7 @@
 // 생성물:
 //   lib/generated/blog.json, lib/generated/authors.json  (앱 소비용)
 //   app/tag-data.json, public/search.json, public/feed.xml, public/tags/<tag>/feed.xml
+//   public/static/thumbs/*.webp  (목록에 보이는 작은 사진)
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -25,10 +26,16 @@ function walk(dir) {
 }
 
 function flattenedPath(file) {
-  return path.relative(DATA_DIR, file).replace(/\.mdx?$/, '').split(path.sep).join('/')
+  return path
+    .relative(DATA_DIR, file)
+    .replace(/\.mdx?$/, '')
+    .split(path.sep)
+    .join('/')
 }
 
-function extractToc(raw) {
+function extractToc(source) {
+  // 코드 안의 # 주석은 제목이 아니다
+  const raw = source.replace(/^(`{3,}|~{3,})[\s\S]*?^\1[ \t]*$/gm, '')
   const slugger = new GithubSlugger()
   const toc = []
   const re = /^(#{1,3})\s+(.+)$/gm
@@ -75,6 +82,30 @@ function buildBlog(file) {
       url: `${siteMetadata.siteUrl}/${fp}`,
     },
     body: { raw: content },
+  }
+}
+
+/** 목록에 88~120px 로 보이는 사진. 원본은 수 MB 라 작게 줄여 둔다. 줄이지 못하면 원본을 쓴다 */
+async function makeThumb(post) {
+  const images = [post.images].flat().filter(Boolean)
+  const src =
+    images[0] ??
+    post.body.raw.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1] ??
+    post.body.raw.match(/<img[^>]*src="([^"]+)"/i)?.[1]
+  if (!src?.startsWith('/')) return src
+  const from = path.join(ROOT, 'public', decodeURI(src))
+  if (!fs.existsSync(from)) return undefined
+  const url = `/static/thumbs/${post.slug.replaceAll('/', '-')}.webp`
+  const to = path.join(ROOT, 'public', url)
+  if (fs.existsSync(to) && fs.statSync(to).mtimeMs > fs.statSync(from).mtimeMs) return url
+  try {
+    const { default: sharp } = await import('sharp') // next 가 함께 설치한다
+    fs.mkdirSync(path.dirname(to), { recursive: true })
+    await sharp(from).rotate().resize(360, 264, { fit: 'cover' }).webp({ quality: 78 }).toFile(to)
+    return url
+  } catch (e) {
+    console.warn(`thumb: ${src} 를 줄이지 못해 원본을 쓴다 (${e.message})`)
+    return src
   }
 }
 
@@ -140,10 +171,11 @@ function writeJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data))
 }
 
-function main() {
+async function main() {
   const allBlogs = walk(path.join(DATA_DIR, 'blog'))
     .map(buildBlog)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
+  for (const p of allBlogs) p.thumb = await makeThumb(p)
   const allAuthors = walk(path.join(DATA_DIR, 'authors')).map(buildAuthor)
 
   // 앱 소비용(초안 포함 — 앱이 프로덕션에서 필터)
@@ -154,7 +186,8 @@ function main() {
   const posts = allBlogs.filter((p) => p.draft !== true)
 
   const tagCount = {}
-  for (const p of posts) for (const t of p.tags) tagCount[ghSlug(t)] = (tagCount[ghSlug(t)] || 0) + 1
+  for (const p of posts)
+    for (const t of p.tags) tagCount[ghSlug(t)] = (tagCount[ghSlug(t)] || 0) + 1
   writeJson(path.join(ROOT, 'app', 'tag-data.json'), tagCount)
 
   const searchDocs = posts.map((p) => ({
@@ -183,4 +216,4 @@ function main() {
   )
 }
 
-main()
+await main()

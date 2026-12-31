@@ -3,7 +3,6 @@
 import { Comments as CommentsComponent } from 'pliny/comments/index.js'
 import { useState } from 'react'
 import siteMetadata from '@/data/siteMetadata'
-import { Button } from '@/components/journal/ui'
 
 export default function Comments({ slug }: { slug: string }) {
   const [loadComments, setLoadComments] = useState(false)
@@ -16,9 +15,13 @@ export default function Comments({ slug }: { slug: string }) {
   return (
     <>
       {!loadComments && (
-        <Button variant="secondary" size="sm" onClick={() => setLoadComments(true)}>
+        <button
+          className="btn btn-secondary btn-sm"
+          type="button"
+          onClick={() => setLoadComments(true)}
+        >
           댓글 불러오기
-        </Button>
+        </button>
       )}
       {siteMetadata.comments && loadComments && (
         <CommentsComponent commentsConfig={siteMetadata.comments} slug={slug} />

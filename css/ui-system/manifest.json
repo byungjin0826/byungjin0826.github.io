@@ -1,0 +1,16 @@
+{
+  "version": "0.33.0",
+  "hash": "19776b3f5e7c",
+  "files": [
+    "tokens.css",
+    "components.css",
+    "fonts/PretendardVariable.woff2",
+    "fonts/Pretendard-LICENSE.txt",
+    "icons.json",
+    "icons.tsx",
+    "theme-color.ts",
+    "overlay.js",
+    "overlay.d.ts"
+  ],
+  "applied": "2026-12-31"
+}

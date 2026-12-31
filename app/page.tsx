@@ -1,8 +1,8 @@
 import { sortPosts, allCoreContent, allBlogs } from '@/lib/content'
+import { countTags, toItem } from '@/lib/posts'
 import Main from './Main'
 
-export default async function Page() {
-  const sortedPosts = sortPosts(allBlogs)
-  const posts = allCoreContent(sortedPosts)
-  return <Main posts={posts} />
+export default function Page() {
+  const posts = allCoreContent(sortPosts(allBlogs))
+  return <Main posts={posts.map(toItem)} tags={countTags(posts)} />
 }

@@ -29,6 +29,7 @@ export interface Blog {
   slug: string
   path: string
   filePath: string
+  thumb?: string
   readingTime: ReadingTime
   toc: TocItem[]
   structuredData: Record<string, unknown>

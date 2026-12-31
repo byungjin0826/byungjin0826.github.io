@@ -1,0 +1,16 @@
+/* 덮어쓰기 — 블로그만의 예외 (ui-system)
+   공통 tokens.css 와 components.css 다음에 불러온다. 규칙마다 바로 위 주석에 "이유:" 를 적는다. */
+
+/* 이유: 본문 글꼴을 CDN 에서 받는다. GitHub Pages 는 캐시가 짧고, 글쓰기 앱(blog-writer)은 이 주소를 자기 글꼴로 바꿔 쓴다 */
+@font-face { font-family: 'Pretendard Variable'; font-weight: 45 920; font-style: normal; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2'); }
+
+/* 이유: /steps 로고는 블로그의 글꼴(Spline Sans Mono)과 커서 블록을 그대로 쓴다 */
+.steps-logo { font-family: 'Spline Sans Mono', var(--font-family-mono); letter-spacing: -0.03em; }
+/* 이유: 로고의 커서 블록은 글자 크기에 비례해야 하므로 em 으로 적는다 */
+.steps-cursor { display: inline-block; width: 0.55em; height: 0.95em; margin-left: 0.12em; vertical-align: -0.12em; background: var(--color-accent-default); }
+
+/* 이유: 코드 색을 칠하는 Prism 의 이름(.token.tag)이 공통 태그(.tag)와 겹친다. 코드 안에서는 글자 색만 남긴다 */
+.token.tag { all: unset; color: var(--color-accent-subtle-fg); }
+
+/* 이유: iOS 는 16px 보다 작은 입력 칸을 누르면 화면을 키우고 되돌리지 않는다. 공통 찾기 칸(.search-box)과 같은 기준으로 맞춘다 */
+@media (pointer: coarse) { .palette-input { font-size: var(--font-text-body); } }
